@@ -22,9 +22,9 @@ resource "azurerm_storage_account" "main" {
 }
 
 resource "azurerm_storage_share" "data" {
-  name               = "quizdata"
-  storage_account_id = azurerm_storage_account.main.id   # Required in azurerm ~> 3.x
-  quota              = 5
+  name                 = "quizdata"
+  storage_account_name = azurerm_storage_account.main.name
+  quota                = 5
 }
 
 # Log Analytics Workspace
