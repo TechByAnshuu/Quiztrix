@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quiztrix — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<link rel="stylesheet" href="/static/css/home.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="logo" href="/"><i class="ti ti-hexagon-letter-q"></i>Quiztrix</a>
+  <div class="search-bar"><i class="ti ti-search"></i><input placeholder="Find a quiz..."/></div>
+  <div class="nav-links">
+    <a href="#" class="act"><i class="ti ti-home-2"></i> Home</a>
+    <a href="#categories"><i class="ti ti-category"></i> Categories</a>
+    <a href="#leaderboard"><i class="ti ti-trophy"></i> Leaderboard</a>
+    <a href="#multiplayer"><i class="ti ti-users"></i> Create Room</a>
+    <a href="#multiplayer">Join Room</a>
+  </div>
+  <div class="nav-r">
+    <button class="icon-btn" id="theme-btn" title="Toggle theme"><i class="ti ti-moon"></i></button>
+    <span id="nav-username" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.7)"></span>
+    <a href="/app" class="btn btn-o" style="padding:8px 16px;font-size:13px"><i class="ti ti-player-play"></i> Enter App</a>
+    <div class="avatar-sm" id="nav-avatar" style="cursor:pointer" title="Profile">?</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero z">
+  <div class="hero-left">
+    <div class="badge"><i class="ti ti-bolt"></i> Live Multiplayer Quizzes</div>
+    <h1>Challenge Friends<br>in <span>Real-Time</span><br>Quizzes</h1>
+    <p>Play, Compete, and Climb the Leaderboard. The ultimate gamified quiz platform covering 20+ subjects.</p>
+    <div class="hero-btns">
+      <a href="/app" class="btn btn-o"><i class="ti ti-player-play"></i> Start Quiz</a>
+      <a href="#multiplayer" class="btn btn-g"><i class="ti ti-door"></i> Create Room</a>
+    </div>
+    <div class="join-bar">
+      <input placeholder="Enter a join code..."/>
+      <button>Join</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="float-card fc1">
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:4px">🏆 Daily Winner</div>
+      <div style="font-weight:800">Ansh M. — 980 pts</div>
+    </div>
+    <div class="trophy">🏆</div>
+    <div class="float-card fc2">
+      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:4px">⚡ Live Now</div>
+      <div style="font-weight:800">General Knowledge Quiz</div>
+      <div style="font-size:12px;color:#FF6B35;margin-top:4px">342 playing</div>
+    </div>
+    <div class="float-card fc3">
+      <div style="font-weight:800">🎡 Spin Won!</div>
+      <div style="font-size:13px;color:#14B8A6;margin-top:4px">+200 Coins</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories" class="alt">
+  <div class="row-hdr"><div><div class="s-tag">Explore</div><div class="s-title">Browse <span style="color:var(--o)">Categories</span></div></div><span class="see-all">See all →</span></div>
+  <div class="cat-grid">
+    <div class="cat-card"><div class="icon">💻</div><span>Programming</span></div>
+    <div class="cat-card"><div class="icon">🧠</div><span>Aptitude</span></div>
+    <div class="cat-card"><div class="icon">🔬</div><span>Science</span></div>
+    <div class="cat-card"><div class="icon">🌍</div><span>General GK</span></div>
+    <div class="cat-card"><div class="icon">🎬</div><span>Movies</span></div>
+    <div class="cat-card"><div class="icon">⚽</div><span>Sports</span></div>
+    <div class="cat-card"><div class="icon">🤖</div><span>AI / Tech</span></div>
+    <div class="cat-card"><div class="icon">🎯</div><span>Trivia</span></div>
+  </div>
+</section>
+
+<!-- TRENDING QUIZZES -->
+<section id="trending">
+  <div class="row-hdr"><div><div class="s-tag">Hot Right Now</div><div class="s-title">Trending <span style="color:var(--o)">Quizzes</span></div></div><span class="see-all">See all →</span></div>
+  <div class="cards-scroll">
+    <div class="q-card"><div class="q-thumb" style="background:linear-gradient(135deg,#0e2a40,#1a4060)">🧠</div><div class="q-body"><div class="q-title">General Knowledge</div><div class="q-meta">10 Questions • 2.4k Plays</div><span class="diff diff-m">Medium</span><br/><br/><button class="play-btn">▶ Play Now</button></div></div>
+    <div class="q-card"><div class="q-thumb" style="background:linear-gradient(135deg,#1a0a2e,#2d1b55)">⚛️</div><div class="q-body"><div class="q-title">React Basics Quiz</div><div class="q-meta">10 Questions • 5.1k Plays</div><span class="diff diff-e">Easy</span><br/><br/><button class="play-btn">▶ Play Now</button></div></div>
+    <div class="q-card"><div class="q-thumb" style="background:linear-gradient(135deg,#0a1f0a,#0d3b0d)">🐍</div><div class="q-body"><div class="q-title">Python Advanced</div><div class="q-meta">15 Questions • 1.8k Plays</div><span class="diff diff-h">Hard</span><br/><br/><button class="play-btn">▶ Play Now</button></div></div>
+    <div class="q-card"><div class="q-thumb" style="background:linear-gradient(135deg,#1a0f00,#3b2200)">🌍</div><div class="q-body"><div class="q-title">World GK Challenge</div><div class="q-meta">20 Questions • 3.2k Plays</div><span class="diff diff-m">Medium</span><br/><br/><button class="play-btn">▶ Play Now</button></div></div>
+  </div>
+</section>
+
+<!-- MULTIPLAYER -->
+<section id="multiplayer" class="alt">
+  <div class="mp-wrap">
+    <div class="mp-left">
+      <div class="s-tag">Multiplayer</div>
+      <h2>Create Private<br><span>Quiz Rooms</span></h2>
+      <p>Invite friends and compete head-to-head in real-time quiz battles. The fastest and smartest wins!</p>
+      <div class="mp-btns">
+        <button class="btn btn-o"><i class="ti ti-plus"></i> Create Room</button>
+        <button class="btn btn-g"><i class="ti ti-door-enter"></i> Join Room</button>
+      </div>
+    </div>
+    <div class="mp-right">🎮</div>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section id="leaderboard">
+  <div class="row-hdr"><div><div class="s-tag">Rankings</div><div class="s-title">Global <span style="color:var(--o)">Leaderboard</span></div></div><a href="/app" class="see-all">Full board →</a></div>
+  <div class="lb-wrap">
+    <div class="lb-row top1"><div class="lb-rank">👑</div><div class="av">A</div><div class="lb-name">Ansh M.<span style="font-size:11px;color:rgba(255,255,255,.4);margin-left:8px">@ansh</span></div><div class="lb-score">980 pts</div></div>
+    <div class="lb-row top2"><div class="lb-rank">🥈</div><div class="av" style="background:linear-gradient(135deg,#475569,#64748B)">R</div><div class="lb-name">Rahul K.</div><div class="lb-score">920 pts</div></div>
+    <div class="lb-row top3"><div class="lb-rank">🥉</div><div class="av" style="background:linear-gradient(135deg,#92400e,#b45309)">P</div><div class="lb-name">Priya S.</div><div class="lb-score">890 pts</div></div>
+    <div class="lb-row"><div class="lb-rank" style="font-size:14px">#4</div><div class="av" style="background:linear-gradient(135deg,#1e3a5f,#2d6a9f)">D</div><div class="lb-name">Dev T.</div><div class="lb-score">860 pts</div></div>
+    <div class="lb-row"><div class="lb-rank" style="font-size:14px">#5</div><div class="av" style="background:linear-gradient(135deg,#3b1f5e,#6d28d9)">S</div><div class="lb-name">Sneha R.</div><div class="lb-score">840 pts</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="alt" id="features">
+  <div style="text-align:center;margin-bottom:48px"><div class="s-tag">Why Quiztrix</div><div class="s-title">Built for <span style="color:var(--o)">Learners</span></div></div>
+  <div class="feat-grid">
+    <div class="feat"><div class="feat-ic o"><i class="ti ti-users"></i></div><h3>Real-Time Multiplayer</h3><p>Battle friends live with real-time scoring and instant results.</p></div>
+    <div class="feat"><div class="feat-ic t"><i class="ti ti-robot"></i></div><h3>AI-Generated Quizzes</h3><p>Smart questions auto-generated from any topic using AI.</p></div>
+    <div class="feat"><div class="feat-ic o"><i class="ti ti-trophy"></i></div><h3>Live Leaderboard</h3><p>Track your rank globally and compete for the top spot.</p></div>
+    <div class="feat"><div class="feat-ic t"><i class="ti ti-clock"></i></div><h3>Timer Challenges</h3><p>Every second counts. Race against the clock on every question.</p></div>
+    <div class="feat"><div class="feat-ic o"><i class="ti ti-device-mobile"></i></div><h3>Mobile Friendly</h3><p>Play anywhere, anytime — fully responsive on all devices.</p></div>
+    <div class="feat"><div class="feat-ic t"><i class="ti ti-certificate"></i></div><h3>Certificates</h3><p>Earn verifiable certificates on quiz completion.</p></div>
+  </div>
+</section>
+
+<!-- DAILY CHALLENGE -->
+<section id="daily">
+  <div class="daily-wrap">
+    <div class="daily-ic">⚡</div>
+    <div class="daily-content">
+      <div class="s-tag">New Every Day</div>
+      <h2 class="s-title">Today's <span style="color:var(--o)">Challenge</span></h2>
+      <div class="xp-badge">🎯 Reward: +100 XP &nbsp;·&nbsp; +50 Coins</div>
+      <p style="color:rgba(255,255,255,.6);margin-bottom:16px">JavaScript Speed Quiz — 10 questions, 15 seconds each. Can you beat the clock?</p>
+      <button class="btn btn-o"><i class="ti ti-bolt"></i> Accept Challenge</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="alt" id="reviews">
+  <div style="margin-bottom:32px"><div class="s-tag">Reviews</div><div class="s-title">What Players <span style="color:var(--o)">Say</span></div></div>
+  <div class="test-grid">
+    <div class="test-card"><div class="stars">★★★★★</div><p>"Best quiz platform for competing with friends. The real-time battles are insanely fun!"</p><div class="test-user"><div class="av" style="width:32px;height:32px;font-size:12px">A</div><span>Ansh M.</span></div></div>
+    <div class="test-card"><div class="stars">★★★★★</div><p>"The questions are super diverse and relevant. My GK improved massively after just a week of daily quizzes!"</p><div class="test-user"><div class="av" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#0e6655,#148f77)">R</div><span>Rahul K.</span></div></div>
+    <div class="test-card"><div class="stars">★★★★☆</div><p>"Love the spin wheel and daily challenge. Makes studying feel like a game. Highly recommended!"</p><div class="test-user"><div class="av" style="width:32px;height:32px;font-size:12px;background:linear-gradient(135deg,#7b2d8b,#9b59b6)">P</div><span>Priya S.</span></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-wrap">
+    <div class="s-tag" style="margin-bottom:16px">Ready to Play?</div>
+    <h2 class="s-title">Test Your <span style="color:var(--o)">Knowledge</span><br>Right Now</h2>
+    <p>Join 10,000+ learners competing daily on Quiztrix.</p>
+    <a href="/app" class="btn btn-o" style="font-size:17px;padding:16px 40px"><i class="ti ti-player-play"></i> Start Playing Free</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="/"><i class="ti ti-hexagon-letter-q"></i>Quiztrix</a>
+      <p>The gamified quiz platform for curious minds. Learn anything. Win rewards. Climb rankings.</p>
+    </div>
+    <div class="f-col"><h4>Product</h4><a href="/app">Play Quiz</a><a href="#categories">Categories</a><a href="#leaderboard">Leaderboard</a><a href="#multiplayer">Multiplayer</a></div>
+    <div class="f-col"><h4>Company</h4><a href="/landing">About</a><a href="#">Blog</a><a href="/landing#contact">Contact</a><a href="#">Careers</a></div>
+    <div class="f-col"><h4>Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Cookie Policy</a><a href="https://github.com" target="_blank"><i class="ti ti-brand-github"></i> GitHub Repo</a></div>
+  </div>
+  <div class="footer-btm">
+    <p>© 2025 Quiztrix. All rights reserved.</p>
+    <div class="socials">
+      <div class="s-ic"><i class="ti ti-brand-twitter"></i></div>
+      <div class="s-ic"><i class="ti ti-brand-github"></i></div>
+      <div class="s-ic"><i class="ti ti-brand-linkedin"></i></div>
+      <div class="s-ic"><i class="ti ti-brand-discord"></i></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── AUTH GUARD ─────────────────────────────────────────
+const session = JSON.parse(localStorage.getItem('qx_session') || 'null');
+if (!session) { window.location.href = '/auth'; }
+
+// ── SHOW USER IN NAV ───────────────────────────────────
+if (session) {
+  const nameEl = document.getElementById('nav-username');
+  const avatarEl = document.getElementById('nav-avatar');
+  if (nameEl) nameEl.textContent = session.name ? session.name.split(' ')[0] : '';
+  if (avatarEl) avatarEl.textContent = session.avatar || (session.name ? session.name[0].toUpperCase() : 'U');
+  // Avatar click → go to app profile
+  avatarEl?.addEventListener('click', () => window.location.href = '/app');
+}
+
+// ── THEME TOGGLE ───────────────────────────────────────
+const btn = document.getElementById('theme-btn');
+let dark = true;
+btn.addEventListener('click', () => {
+  dark = !dark;
+  document.body.style.background = dark ? '#0D1117' : '#F5F7FB';
+  document.body.style.color = dark ? '#fff' : '#0F172A';
+  btn.innerHTML = dark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+});
+
+// ── ALL PLAY / START BUTTONS → /app ────────────────────
+document.querySelectorAll('.play-btn').forEach(b => b.addEventListener('click', () => window.location.href = '/app'));
+document.querySelectorAll('.btn.btn-o, .btn.btn-g').forEach(b => {
+  if (!b.closest('nav') && !b.closest('footer')) {
+    b.addEventListener('click', () => window.location.href = '/app');
+  }
+});
+
+// ── CATEGORY CARDS → /app ──────────────────────────────
+const subjectMap = {
+  'Programming': 'Computers', 'Aptitude': 'General Knowledge',
+  'Science': 'Science & Nature', 'General GK': 'General Knowledge',
+  'Movies': 'Film', 'Sports': 'Sports', 'AI / Tech': 'Computers', 'Trivia': 'General Knowledge'
+};
+document.querySelectorAll('.cat-card').forEach(card => {
+  card.style.cursor = 'pointer';
+  card.addEventListener('mouseenter', () => {
+    card.style.transform = 'translateY(-6px)';
+    card.style.borderColor = 'rgba(249,106,47,0.5)';
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'translateY(0)';
+    card.style.borderColor = '';
+  });
+  card.addEventListener('click', () => {
+    const name = card.querySelector('span')?.textContent;
+    const subject = subjectMap[name] || 'General Knowledge';
+    // Store the chosen subject so /app can auto-fetch it
+    sessionStorage.setItem('qx_launch_subject', JSON.stringify({ subject, name }));
+    window.location.href = '/app';
+  });
+});
+</script>
+</body>
+</html>

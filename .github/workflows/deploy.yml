@@ -1,0 +1,53 @@
+name: Build and Deploy to Azure
+
+# Triggers: runs automatically on every push to main branch
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:   # Also allows manual trigger from GitHub UI
+
+env:
+  IMAGE_NAME: quizapp
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Pull your code from GitHub
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Login to Azure using the service principal credentials
+      - name: Login to Azure
+        uses: azure/login@v1
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      # Step 3: Login to Azure Container Registry
+      - name: Login to ACR
+        run: |
+          az acr login --name ${{ secrets.AZURE_ACR_NAME }}
+
+      # Step 4: Build Docker image and push to ACR
+      # This reads your Dockerfile from the /app folder
+      - name: Build and push Docker image to ACR
+        run: |
+          az acr build \
+            --registry ${{ secrets.AZURE_ACR_NAME }} \
+            --image ${{ env.IMAGE_NAME }}:latest \
+            --image ${{ env.IMAGE_NAME }}:${{ github.sha }} \
+            ./app
+
+      # Step 5: Restart Azure Web App to pull the new container image
+      - name: Deploy to Azure App Service
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: ${{ secrets.AZURE_WEBAPP_NAME }}
+          images: "${{ secrets.AZURE_ACR_NAME }}.azurecr.io/${{ env.IMAGE_NAME }}:latest"
+
+      # Step 6: Print the live URL
+      - name: Print App URL
+        run: |
+          echo "✅ Deployed! App is live at:"
+          echo "https://${{ secrets.AZURE_WEBAPP_NAME }}.azurewebsites.net"

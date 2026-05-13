@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiztrix — Play. Learn. Win.</title>
+  <meta name="description" content="Quiztrix — The ultimate gamified quiz platform. 20+ subject categories, live leaderboards, spin-wheel rewards and multiplayer support." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/static/css/tokens.css?v=8" />
+  <link rel="stylesheet" href="/static/css/base.css?v=8" />
+  <link rel="stylesheet" href="/static/css/components.css?v=8" />
+  <link rel="stylesheet" href="/static/css/screens.css?v=8" />
+  <link rel="stylesheet" href="/static/css/animations.css?v=8" />
+</head>
+<body>
+
+  <div class="app-wrapper" id="app-wrapper" style="display: flex; min-height: 100vh;">
+
+    <!-- Sidebar Nav (Desktop Only) -->
+    <aside id="sidebar-nav" class="sidebar-nav"></aside>
+
+    <!-- Main Content Area -->
+    <div style="flex: 1; display: flex; flex-direction: column; width: 100%;">
+      <!-- Theme toggle -->
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <i class="ti ti-sun"></i>
+      </button>
+
+      <!-- Screens -->
+      <main class="screen-container" id="screen-container">
+        <div class="screen active" id="screen-home"        role="main"></div>
+        <div class="screen"        id="screen-quiz"        role="main"></div>
+        <div class="screen"        id="screen-results"     role="main"></div>
+        <div class="screen"        id="screen-leaderboard" role="main"></div>
+        <div class="screen"        id="screen-spin"        role="main"></div>
+        <div class="screen"        id="screen-admin"       role="main"></div>
+      </main>
+
+      <!-- Floating Bottom Nav (Mobile Only) -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation"></nav>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div class="prize-toast" id="prize-toast" role="status" aria-live="polite"></div>
+
+  <!-- Data & Utilities (load first) -->
+  <script src="/static/js/data.js?v=8"></script>
+  <script src="/static/js/utils.js?v=8"></script>
+
+  <!-- Components -->
+  <script src="/static/js/components/coinBadge.js?v=8"></script>
+  <script src="/static/js/components/avatar.js?v=8"></script>
+  <script src="/static/js/components/progressBar.js?v=8"></script>
+  <script src="/static/js/components/timerRing.js?v=8"></script>
+  <script src="/static/js/components/bottomNav.js?v=8"></script>
+
+  <!-- Screens -->
+  <script src="/static/js/screens/home.js?v=8"></script>
+  <script src="/static/js/screens/quiz.js?v=8"></script>
+  <script src="/static/js/screens/results.js?v=8"></script>
+  <script src="/static/js/screens/leaderboard.js?v=8"></script>
+  <script src="/static/js/screens/spin.js?v=8"></script>
+  <script src="/static/js/screens/admin.js?v=8"></script>
+
+  <!-- Router + Bootstrap (load last) -->
+  <script src="/static/js/router.js?v=8"></script>
+  <script src="/static/js/app.js?v=8"></script>
+
+</body>
+</html>

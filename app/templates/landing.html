@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quiztrix — The Ultimate Quiz Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--orange:#FF6B35;--teal:#14B8A6;--bg:#0D1117;--card:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.08);--text:#fff;--muted:rgba(255,255,255,0.6);--font:'Plus Jakarta Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 20%,rgba(20,184,166,.15) 0,transparent 60%),radial-gradient(ellipse 60% 50% at 85% 80%,rgba(255,107,53,.12) 0,transparent 60%);pointer-events:none;z-index:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:rgba(13,17,23,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:var(--text);text-decoration:none}
+.nav-logo i{color:var(--orange);font-size:28px}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.07)}
+.btn-nav{background:var(--orange);color:#fff!important;padding:10px 20px!important;border-radius:999px!important;font-weight:700!important;box-shadow:0 4px 16px rgba(255,107,53,.35);transition:transform .15s,box-shadow .15s!important}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,107,53,.45)!important;background:var(--orange)!important}
+.hamburger{display:none;background:var(--card);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:8px;font-size:20px;align-items:center;justify-content:center;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.3);border-radius:999px;padding:6px 18px;font-size:13px;font-weight:700;color:var(--teal);margin-bottom:28px}
+.hero h1{font-size:clamp(52px,10vw,100px);font-weight:900;line-height:1;letter-spacing:-0.03em;margin-bottom:24px}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:560px;line-height:1.6;margin-bottom:40px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,var(--orange),#FF8C42);color:#fff;border:none;border-radius:999px;padding:16px 36px;font-family:var(--font);font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px rgba(255,107,53,.4);transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(255,107,53,.5)}
+.btn-secondary{background:rgba(255,255,255,.06);color:#fff;border:1px solid var(--border);border-radius:999px;padding:16px 36px;font-family:var(--font);font-size:17px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,transform .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-secondary:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:40px;margin-top:60px;flex-wrap:wrap;justify-content:center}
+.stat{text-align:center}
+.stat-num{font-size:32px;font-weight:900;color:var(--orange)}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+.divider{width:1px;background:var(--border);align-self:stretch}
+
+/* FEATURES */
+.section{position:relative;z-index:1;padding:100px 6%}
+.section-tag{display:inline-block;background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.2);color:var(--orange);border-radius:999px;padding:6px 16px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.section-title{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-0.02em;margin-bottom:16px}
+.section-sub{font-size:17px;color:var(--muted);max-width:520px;line-height:1.6}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:56px}
+.feat-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feat-card:hover{transform:translateY(-6px);border-color:rgba(255,107,53,.3);box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.feat-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+.feat-icon.o{background:rgba(255,107,53,.15);color:var(--orange)}
+.feat-icon.t{background:rgba(20,184,166,.15);color:var(--teal)}
+.feat-card h3{font-size:18px;font-weight:800;margin-bottom:10px}
+.feat-card p{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* ABOUT */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-visual{background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(20,184,166,.1));border:1px solid var(--border);border-radius:24px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:120px}
+.about-list{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.about-item{display:flex;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px}
+.about-item i{font-size:22px;color:var(--teal);flex-shrink:0;margin-top:1px}
+.about-item h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.about-item p{font-size:13px;color:var(--muted)}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:20px;margin-top:32px}
+.contact-chip{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+.contact-chip i{font-size:22px;color:var(--orange)}
+.contact-chip span{font-size:13px;color:var(--muted)}
+.contact-chip strong{display:block;font-size:15px;font-weight:700;color:var(--text)}
+.contact-form{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:32px}
+.contact-form h3{font-size:22px;font-weight:800;margin-bottom:24px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.inp{width:100%;padding:13px 16px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;transition:border-color .2s;margin-bottom:14px}
+.inp::placeholder{color:rgba(255,255,255,.3)}
+.inp:focus{border-color:var(--orange)}
+textarea.inp{resize:vertical;min-height:110px;margin-bottom:14px}
+
+/* FOOTER */
+footer{position:relative;z-index:1;background:rgba(0,0,0,.4);border-top:1px solid var(--border);padding:56px 6% 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+.footer-brand p{font-size:14px;color:var(--muted);line-height:1.7;margin-top:14px;max-width:260px}
+.footer-col h4{font-size:14px;font-weight:800;margin-bottom:16px;color:var(--text)}
+.footer-col a{display:block;font-size:14px;color:var(--muted);text-decoration:none;margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--orange)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:24px;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:13px;color:var(--muted)}
+.socials{display:flex;gap:10px}
+.social-btn{width:36px;height:36px;border-radius:8px;background:var(--card);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;transition:color .2s,border-color .2s}
+.social-btn:hover{color:var(--orange);border-color:rgba(255,107,53,.4)}
+
+/* MOBILE */
+@media(max-width:900px){
+  .about-wrap,.contact-wrap,.footer-grid{grid-template-columns:1fr}
+  .about-visual{display:none}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none}.hamburger{display:flex}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#hero">
+    <i class="ti ti-hexagon-letter-q"></i> Quiztrix
+  </a>
+  <div class="nav-links" id="nav-links">
+    <a href="#about">About</a>
+    <a href="#features">Features</a>
+    <a href="#contact">Contact Us</a>
+    <a href="/auth" class="btn-nav">Sign In</a>
+    <a href="/auth?tab=signup" class="btn-secondary" style="padding:10px 20px;font-size:14px;border-radius:999px">Sign Up</a>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('nav-links').style.display='flex';document.getElementById('nav-links').style.flexDirection='column';document.getElementById('nav-links').style.position='fixed';document.getElementById('nav-links').style.top='70px';document.getElementById('nav-links').style.right='20px';document.getElementById('nav-links').style.background='#161B27';document.getElementById('nav-links').style.padding='16px';document.getElementById('nav-links').style.borderRadius='16px';document.getElementById('nav-links').style.border='1px solid rgba(255,255,255,.1)'">
+    <i class="ti ti-menu-2"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge"><i class="ti ti-flame"></i> #1 Gamified Quiz Platform</div>
+  <h1>QUIZ<br><span>TIME</span></h1>
+  <p>Test your knowledge across 20+ categories. Compete, learn fast, and climb the global leaderboard.</p>
+  <div class="hero-actions">
+    <a href="/auth?tab=signup" class="btn-primary"><i class="ti ti-player-play"></i> Start Test</a>
+    <a href="/auth?tab=signup" class="btn-secondary"><i class="ti ti-user-plus"></i> Sign Up Free</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">10K+</div><div class="stat-label">Active Players</div></div>
+    <div class="divider"></div>
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Questions</div></div>
+    <div class="divider"></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Satisfaction</div></div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div style="text-align:center">
+    <div class="section-tag">Why Quiztrix</div>
+    <div class="section-title">Everything You Need to <span style="color:var(--orange)">Excel</span></div>
+    <div class="section-sub" style="margin:0 auto">Built for curious learners who want to grow their knowledge and have fun doing it.</div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon o"><i class="ti ti-clock"></i></div><h3>Timed Challenges</h3><p>Every question has a countdown timer. Race against time and sharpen your reflexes.</p></div>
+    <div class="feat-card"><div class="feat-icon t"><i class="ti ti-trophy"></i></div><h3>Live Leaderboard</h3><p>See where you rank globally. Compete with players around the world in real-time.</p></div>
+    <div class="feat-card"><div class="feat-icon o"><i class="ti ti-gift"></i></div><h3>Spin & Win Rewards</h3><p>Spin the prize wheel daily to earn bonus coins and unlock exclusive achievements.</p></div>
+    <div class="feat-card"><div class="feat-icon t"><i class="ti ti-users"></i></div><h3>Multiplayer Mode</h3><p>Challenge friends or join random opponents for head-to-head quiz battles.</p></div>
+    <div class="feat-card"><div class="feat-icon o"><i class="ti ti-books"></i></div><h3>Multi-Subject</h3><p>20+ categories — Science, History, Sports, Movies, Geography, Math, and much more.</p></div>
+    <div class="feat-card"><div class="feat-icon t"><i class="ti ti-chart-bar"></i></div><h3>Track Progress</h3><p>Detailed analytics show your strengths and the topics you need to review.</p></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="about-wrap">
+    <div>
+      <div class="section-tag">About Us</div>
+      <div class="section-title">Built for Curious <span style="color:var(--teal)">Learners</span></div>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:8px">Quiztrix was created to make learning engaging, competitive, and rewarding across every subject imaginable. We believe knowledge should feel like a game.</p>
+      <div class="about-list">
+        <div class="about-item"><i class="ti ti-check"></i><div><h4>Expert-Curated Questions</h4><p>Every question is reviewed by subject matter experts across 20+ diverse topics.</p></div></div>
+        <div class="about-item"><i class="ti ti-check"></i><div><h4>Gamified Experience</h4><p>Earn coins, climb rankings, and unlock rewards — all while actually learning.</p></div></div>
+        <div class="about-item"><i class="ti ti-check"></i><div><h4>Modern Tech Stack</h4><p>Fully containerized with Docker, deployed with CI/CD — always fast and reliable.</p></div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="80" cy="80" r="72" fill="rgba(255,107,53,0.12)" stroke="rgba(255,107,53,0.3)" stroke-width="2"/>
+        <circle cx="80" cy="56" r="22" fill="rgba(255,107,53,0.25)" stroke="#FF6B35" stroke-width="2"/>
+        <text x="80" y="63" text-anchor="middle" font-size="22" fill="#FF6B35">?</text>
+        <rect x="44" y="88" width="72" height="8" rx="4" fill="rgba(255,107,53,0.4)"/>
+        <rect x="54" y="104" width="52" height="8" rx="4" fill="rgba(255,107,53,0.3)"/>
+        <rect x="62" y="120" width="36" height="8" rx="4" fill="rgba(255,107,53,0.2)"/>
+        <circle cx="38" cy="48" r="10" fill="rgba(20,184,166,0.2)" stroke="#14B8A6" stroke-width="1.5"/>
+        <text x="38" y="53" text-anchor="middle" font-size="11" fill="#14B8A6">A</text>
+        <circle cx="122" cy="48" r="10" fill="rgba(20,184,166,0.2)" stroke="#14B8A6" stroke-width="1.5"/>
+        <text x="122" y="53" text-anchor="middle" font-size="11" fill="#14B8A6">B</text>
+        <circle cx="38" cy="72" r="10" fill="rgba(139,92,246,0.2)" stroke="#8B5CF6" stroke-width="1.5"/>
+        <text x="38" y="77" text-anchor="middle" font-size="11" fill="#8B5CF6">C</text>
+        <circle cx="122" cy="72" r="10" fill="rgba(139,92,246,0.2)" stroke="#8B5CF6" stroke-width="1.5"/>
+        <text x="122" y="77" text-anchor="middle" font-size="11" fill="#8B5CF6">D</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="contact-wrap">
+    <div>
+      <div class="section-tag">Contact Us</div>
+      <div class="section-title">Get in <span style="color:var(--orange)">Touch</span></div>
+      <p style="color:var(--muted);line-height:1.7">Have questions, feedback, or want to partner with us? We'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-chip"><i class="ti ti-mail"></i><div><strong>hello@quiztrix.io</strong><span>Email us anytime</span></div></div>
+        <div class="contact-chip"><i class="ti ti-brand-discord"></i><div><strong>discord.gg/quiztrix</strong><span>Join our community</span></div></div>
+        <div class="contact-chip"><i class="ti ti-map-pin"></i><div><strong>Remote — Worldwide</strong><span>We're a global team</span></div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send a Message</h3>
+      <div class="form-row">
+        <input class="inp" placeholder="First Name"/>
+        <input class="inp" placeholder="Last Name"/>
+      </div>
+      <input class="inp" placeholder="Email Address" type="email"/>
+      <textarea class="inp" placeholder="Your message..."></textarea>
+      <button class="btn-primary" style="width:100%;justify-content:center"><i class="ti ti-send"></i> Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#hero" style="font-size:20px"><i class="ti ti-hexagon-letter-q"></i> Quiztrix</a>
+      <p>The gamified quiz platform for curious minds. Learn anything. Win rewards. Climb rankings.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="/auth">Join Quiz</a>
+      <a href="#features">Features</a>
+      <a href="#">Leaderboard</a>
+      <a href="#">Rewards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#about">About</a>
+      <a href="#">Blog</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Quiztrix. All rights reserved.</p>
+    <div class="socials">
+      <div class="social-btn"><i class="ti ti-brand-twitter"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-github"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-linkedin"></i></div>
+      <div class="social-btn"><i class="ti ti-brand-discord"></i></div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

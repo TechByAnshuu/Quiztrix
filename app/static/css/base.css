@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+html { font-size:16px; -webkit-font-smoothing:antialiased; }
+
+/* ── ANIMATED MESH BACKGROUND ─────────── */
+body {
+  font-family: var(--font-body);
+  color: var(--text-body);
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  overflow-x: hidden;
+  transition: background var(--dur-med), color var(--dur-med);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%, rgba(139,92,246,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 80%, rgba(20,184,166,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(255,107,53,0.07) 0%, transparent 70%);
+  animation: meshMove 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes meshMove {
+  0%   { opacity: 1; transform: scale(1) translate(0, 0); }
+  50%  { opacity: 0.8; transform: scale(1.05) translate(-10px, 10px); }
+  100% { opacity: 1; transform: scale(1) translate(10px, -10px); }
+}
+
+[data-theme="light"] body::before { opacity: 0.4; }
+
+/* ── APP WRAPPER ─────────────────────── */
+.app-wrapper {
+  position: relative; z-index: 1;
+  width: 100%; min-height: 100vh;
+  /* Display flex is added inline in index.html */
+}
+
+/* ── SIDEBAR NAV (Desktop Only) ──────── */
+.sidebar-nav {
+  display: none;
+  width: 240px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-strong);
+  flex-direction: column;
+  z-index: 50;
+}
+
+@media (min-width: 768px) {
+  .sidebar-nav { display: flex; }
+  .bottom-nav { display: none !important; }
+}
+
+/* ── SCREEN CONTAINER ────────────────── */
+.screen-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--page-pad);
+  padding-bottom: 110px;
+}
+
+@media (min-width: 768px) {
+  .screen-container { padding-bottom: var(--page-pad); }
+}
+
+.screen { display: none; animation: pageFadeIn 280ms var(--ease-out) forwards; width: 100%; }
+.screen.active { display: block; }
+
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── BOTTOM NAV — OVERRIDDEN IN JS ────────── */
+.bottom-nav {
+  /* Layout handled via JS for dark theme redesign */
+}
+
+/* ── THEME TOGGLE ────────────────────── */
+.theme-toggle {
+  position: fixed; top:20px; right:20px;
+  width:40px; height:40px;
+  border-radius:50%;
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  color: var(--text-body);
+  font-size: 18px;
+  display: flex; align-items:center; justify-content:center;
+  cursor: pointer; z-index: 1000;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+.theme-toggle:active { transform: scale(0.9); }
+
+/* Spin screen layout */
+#screen-spin { margin: -24px; padding: 24px; min-height: calc(100vh - 110px); }
+
+/* ── RESPONSIVE HOME ─────────────────── */
+.modes-grid {
+  grid-template-columns: 1fr;
+}
+.cat-scroll {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cat-scroll::-webkit-scrollbar { display: none; }
+
+@media (min-width: 768px) {
+  .modes-grid { grid-template-columns: repeat(3, 1fr); }
+  .mobile-header-left { display: none !important; }
+  .desktop-header-left { display: block !important; }
+  .cat-scroll { flex-wrap: wrap; overflow-x: visible; }
+}
+
+@media (max-width: 767px) {
+  .modes-grid { 
+    display: flex !important; 
+    overflow-x: auto; 
+    scrollbar-width: none; 
+    grid-template-columns: none; 
+  }
+  .modes-grid > div {
+    min-width: 140px;
+    flex: 0 0 auto;
+  }
+  .admin-layout {
+    flex-direction: column !important;
+  }
+  .hide-on-mobile {
+    display: none !important;
+  }
+  .admin-header-stats {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
