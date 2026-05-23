@@ -1,12 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta charset="UTF-8"/>
+  <script>
+    (function() {
+      const theme = localStorage.getItem('qx_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Quiztrix — Home</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
 <link rel="stylesheet" href="/static/css/home.css"/>
+<link rel="stylesheet" href="/static/css/stickers.css"/>
 </head>
 <body>
 
@@ -26,6 +34,9 @@
     <span id="nav-username" style="font-size:13px;font-weight:700;color:rgba(255,255,255,0.7)"></span>
     <a href="/app" class="btn btn-o" style="padding:8px 16px;font-size:13px"><i class="ti ti-player-play"></i> Enter App</a>
     <div class="avatar-sm" id="nav-avatar" style="cursor:pointer" title="Profile">?</div>
+    <button class="icon-btn hamburger-btn" id="hamburger-btn" style="display:none;align-items:center;justify-content:center;" title="Menu">
+      <i class="ti ti-menu-2"></i>
+    </button>
   </div>
 </nav>
 
@@ -46,18 +57,18 @@
   </div>
   <div class="hero-right">
     <div class="float-card fc1">
-      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:4px">🏆 Daily Winner</div>
-      <div style="font-weight:800">Ansh M. — 980 pts</div>
+      <div class="fc-sub">🏆 Daily Winner</div>
+      <div class="fc-main">Ansh M. — 980 pts</div>
     </div>
-    <div class="trophy">🏆</div>
+    <div class="trophy trophy-sticker" id="hero-trophy-container"></div>
     <div class="float-card fc2">
-      <div style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:4px">⚡ Live Now</div>
-      <div style="font-weight:800">General Knowledge Quiz</div>
-      <div style="font-size:12px;color:#FF6B35;margin-top:4px">342 playing</div>
+      <div class="fc-sub">⚡ Live Now</div>
+      <div class="fc-main">General Knowledge Quiz</div>
+      <div style="font-size:12px;color:var(--o);font-weight:700;margin-top:4px">342 playing</div>
     </div>
     <div class="float-card fc3">
-      <div style="font-weight:800">🎡 Spin Won!</div>
-      <div style="font-size:13px;color:#14B8A6;margin-top:4px">+200 Coins</div>
+      <div class="fc-main">🎡 Spin Won!</div>
+      <div style="font-size:13px;color:var(--t);font-weight:700;margin-top:4px">+200 Coins</div>
     </div>
   </div>
 </section>
@@ -100,7 +111,7 @@
         <button class="btn btn-g"><i class="ti ti-door-enter"></i> Join Room</button>
       </div>
     </div>
-    <div class="mp-right">🎮</div>
+    <div class="mp-right multiplayer-sticker" id="mp-illustration-container"></div>
   </div>
 </section>
 
@@ -132,12 +143,12 @@
 <!-- DAILY CHALLENGE -->
 <section id="daily">
   <div class="daily-wrap">
-    <div class="daily-ic">⚡</div>
+    <div class="daily-ic lightning-sticker" id="daily-lightning-container"></div>
     <div class="daily-content">
       <div class="s-tag">New Every Day</div>
       <h2 class="s-title">Today's <span style="color:var(--o)">Challenge</span></h2>
       <div class="xp-badge">🎯 Reward: +100 XP &nbsp;·&nbsp; +50 Coins</div>
-      <p style="color:rgba(255,255,255,.6);margin-bottom:16px">JavaScript Speed Quiz — 10 questions, 15 seconds each. Can you beat the clock?</p>
+      <p style="color:var(--mu);margin-bottom:16px">JavaScript Speed Quiz — 10 questions, 15 seconds each. Can you beat the clock?</p>
       <button class="btn btn-o"><i class="ti ti-bolt"></i> Accept Challenge</button>
     </div>
   </div>
@@ -185,10 +196,22 @@
   </div>
 </footer>
 
+<script src="/static/js/stickers.js"></script>
 <script>
 // ── AUTH GUARD ─────────────────────────────────────────
 const session = JSON.parse(localStorage.getItem('qx_session') || 'null');
 if (!session) { window.location.href = '/auth'; }
+
+// ── INJECT SVG STICKERS ───────────────────────────────
+if (typeof QxStickers !== 'undefined') {
+  const tWrap = QxStickers.inject(document.getElementById('hero-trophy-container'), 'trophy', { size: 120 });
+  if (tWrap) tWrap.classList.add('trophy-sticker');
+
+  const mpWrap = QxStickers.inject(document.getElementById('mp-illustration-container'), 'multiplayer', { size: 130 });
+  if (mpWrap) mpWrap.classList.add('multiplayer-sticker');
+
+  QxStickers.inject(document.getElementById('daily-lightning-container'), 'lightning', { size: 80 });
+}
 
 // ── SHOW USER IN NAV ───────────────────────────────────
 if (session) {
@@ -202,13 +225,18 @@ if (session) {
 
 // ── THEME TOGGLE ───────────────────────────────────────
 const btn = document.getElementById('theme-btn');
-let dark = true;
+// Persist theme across pages
+let dark = document.documentElement.getAttribute('data-theme') === 'dark';
+applyThemeLanding(dark);
 btn.addEventListener('click', () => {
   dark = !dark;
-  document.body.style.background = dark ? '#0D1117' : '#F5F7FB';
-  document.body.style.color = dark ? '#fff' : '#0F172A';
-  btn.innerHTML = dark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+  applyThemeLanding(dark);
+  localStorage.setItem('qx_theme', dark ? 'dark' : 'light');
 });
+function applyThemeLanding(isDark) {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  btn.innerHTML = isDark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+}
 
 // ── ALL PLAY / START BUTTONS → /app ────────────────────
 document.querySelectorAll('.play-btn').forEach(b => b.addEventListener('click', () => window.location.href = '/app'));

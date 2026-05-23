@@ -6,6 +6,7 @@ const Router = (() => {
     leaderboard: { el: 'screen-leaderboard', render: renderLeaderboard },
     spin:        { el: 'screen-spin',        render: renderSpin        },
     admin:       { el: 'screen-admin',       render: renderAdmin       },
+    multiplayer: { el: 'screen-multiplayer', render: renderMultiplayer },
     profile:     { el: 'screen-home',        render: () => { alert("Profile page is under construction!"); Router.go('home'); } },
   };
 

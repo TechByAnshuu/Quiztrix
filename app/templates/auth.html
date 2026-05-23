@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script>
+  (function() {
+    const theme = localStorage.getItem('qx_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
 <title>Quiztrix — Sign In / Sign Up</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
@@ -25,7 +31,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
 
 /* logo */
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:#fff;text-decoration:none;margin-bottom:32px}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;color:var(--text);text-decoration:none;margin-bottom:32px}
 .logo i{color:var(--orange);font-size:28px}
 
 /* card */
@@ -37,11 +43,11 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 .tab-btn.active{background:var(--orange);color:#fff;box-shadow:0 4px 12px rgba(249,106,47,0.35)}
 
 /* form */
-.form-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:6px}
+.form-title{font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px}
 .form-sub{font-size:14px;color:var(--muted);margin-bottom:24px}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:6px}
-.field input{width:100%;padding:13px 16px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:12px;color:#fff;font-family:var(--font);font-size:14px;outline:none;transition:border-color 0.2s}
+.field input{width:100%;padding:13px 16px;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;transition:border-color 0.2s}
 .field input::placeholder{color:rgba(255,255,255,0.25)}
 .field input:focus{border-color:var(--orange)}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -61,9 +67,84 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
 /* back link */
 .back-link{margin-top:20px;font-size:13px;color:var(--muted);text-align:center}
 .back-link a{color:var(--orange);text-decoration:none;font-weight:700}
+
+/* btn-alt */
+.btn-alt {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.2s;
+}
+.theme-toggle-btn:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.1);
+}
+:root[data-theme="light"] .theme-toggle-btn:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+/* LIGHT THEME OVERRIDES */
+:root[data-theme="light"] {
+  --bg: #F5F7FB;
+  --card: rgba(255,255,255,0.9);
+  --border: rgba(0,0,0,0.08);
+  --text: #0F172A;
+  --muted: #64748B;
+}
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 20%,rgba(139,92,246,0.1) 0,transparent 60%),
+    radial-gradient(ellipse 70% 50% at 90% 80%,rgba(20,184,166,0.08) 0,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 50%,rgba(255,107,53,0.04) 0,transparent 70%);
+}
+:root[data-theme="light"] .logo { color: var(--text); }
+:root[data-theme="light"] .form-title { color: var(--text); }
+:root[data-theme="light"] .tabs { background: rgba(0,0,0,0.05); }
+:root[data-theme="light"] .tab-btn { color: var(--muted); }
+:root[data-theme="light"] .tab-btn.active { color: #fff; }
+:root[data-theme="light"] .field input {
+  background: rgba(0,0,0,0.04);
+  color: var(--text);
+}
+:root[data-theme="light"] .field input::placeholder {
+  color: rgba(0,0,0,0.4);
+}
+:root[data-theme="light"] .btn-alt {
+  background: rgba(0,0,0,0.05);
+  border-color: rgba(0,0,0,0.08);
+  color: var(--text);
+}
+:root[data-theme="light"] .err-box {
+  color: #EF4444;
+  background: rgba(239,68,68,0.06);
+  border-color: rgba(239,68,68,0.2);
+}
 </style>
 </head>
 <body>
+<button class="theme-toggle-btn" id="theme-btn" title="Toggle theme">
+  <i class="ti ti-moon"></i>
+</button>
 <div class="page">
   <a class="logo" href="/"><i class="ti ti-hexagon-letter-q"></i> Quiztrix</a>
 
@@ -91,7 +172,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
       </div>
       <button class="submit-btn" onclick="doSignIn()"><i class="ti ti-login"></i> Sign In</button>
       <div class="divider">or</div>
-      <button class="submit-btn" style="background:rgba(255,255,255,0.07);backdrop-filter:blur(8px);box-shadow:none;border:1px solid rgba(255,255,255,0.12)" onclick="switchTab('signup')">
+      <button class="submit-btn btn-alt" onclick="switchTab('signup')">
         <i class="ti ti-user-plus"></i> Create an account
       </button>
     </div>
@@ -216,6 +297,22 @@ document.addEventListener('keydown', e => {
   const active = document.getElementById('tab-signin').classList.contains('active');
   if (active) doSignIn(); else doSignUp();
 });
+
+// ── Theme toggle logic ────────────────────────
+const themeBtn = document.getElementById('theme-btn');
+let dark = document.documentElement.getAttribute('data-theme') === 'dark';
+applyThemeAuth(dark);
+
+themeBtn.addEventListener('click', () => {
+  dark = !dark;
+  applyThemeAuth(dark);
+  localStorage.setItem('qx_theme', dark ? 'dark' : 'light');
+});
+
+function applyThemeAuth(isDark) {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  themeBtn.innerHTML = isDark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+}
 </script>
 </body>
 </html>

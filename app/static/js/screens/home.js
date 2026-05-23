@@ -10,11 +10,11 @@ function renderHome() {
   screen.style.minHeight = '100vh';
   screen.style.fontFamily = 'var(--font-heading)';
 
-  const orange = '#F96A2F';
-  const textPri = '#FFFFFF';
-  const textSec = 'rgba(255,255,255,0.55)';
-  const glass   = 'rgba(255,255,255,0.05)';
-  const glassBd = 'rgba(255,255,255,0.10)';
+  const orange  = '#F96A2F';
+  const textPri  = 'var(--text-primary)';
+  const textSec  = 'var(--text-secondary)';
+  const glass    = 'var(--bg-glass)';
+  const glassBd  = 'var(--border)';
 
   const wrap = document.createElement('div');
   wrap.style.cssText = `max-width:1000px;margin:0 auto;display:flex;flex-direction:column;width:100%;padding:20px;gap:20px;`;
@@ -54,9 +54,9 @@ function renderHome() {
   modes.style.cssText = `display:grid;gap:16px;`;
 
   const cardData = [
-    { title: 'Create Quiz', sub: 'Add your own questions', icon: 'ti-plus',  bg: '#F96A2F', dest: 'admin' },
-    { title: 'Solo Mode',   sub: 'Practice alone',        icon: 'ti-user',   bg: '#7C3AED', dest: 'quiz'  },
-    { title: 'Multiplayer', sub: 'Challenge friends',      icon: 'ti-users',  bg: '#0D9488', dest: 'quiz'  }
+    { title: 'Create Quiz', sub: 'Add your own questions', icon: 'ti-plus',  bg: '#F96A2F', dest: 'admin'       },
+    { title: 'Solo Mode',   sub: 'Practice alone',        icon: 'ti-user',   bg: '#7C3AED', dest: 'quiz'        },
+    { title: 'Multiplayer', sub: 'Challenge friends',      icon: 'ti-users',  bg: '#0D9488', dest: 'multiplayer' }
   ];
   cardData.forEach(c => {
     const card = document.createElement('div');
@@ -70,7 +70,10 @@ function renderHome() {
     `;
     card.addEventListener('mouseenter', () => { card.style.transform = 'scale(1.03)'; card.style.boxShadow = `0 12px 32px rgba(0,0,0,0.4)`; });
     card.addEventListener('mouseleave', () => { card.style.transform = 'scale(1)'; card.style.boxShadow = 'none'; });
-    card.addEventListener('click', () => { if (c.dest === 'quiz') startQuiz(); else Router.go(c.dest); });
+    card.addEventListener('click', () => {
+      if (c.dest === 'quiz') startQuiz();
+      else Router.go(c.dest);
+    });
     modes.appendChild(card);
   });
   wrap.appendChild(modes);
@@ -78,10 +81,10 @@ function renderHome() {
   // ── BROWSE CATEGORIES (glassmorphism box) ─
   const catBox = document.createElement('div');
   catBox.style.cssText = `
-    background:rgba(255,255,255,0.04);
+    background:var(--bg-glass);
     backdrop-filter:blur(24px);
     -webkit-backdrop-filter:blur(24px);
-    border:1px solid rgba(255,255,255,0.10);
+    border:1px solid var(--border);
     border-radius:24px;
     padding:24px;
   `;
@@ -122,8 +125,8 @@ function renderHome() {
   subjects.forEach(s => {
     const card = document.createElement('div');
     card.style.cssText = `
-      background:rgba(255,255,255,0.06);
-      border:1px solid rgba(255,255,255,0.08);
+      background:var(--bg-glass);
+      border:1px solid var(--border);
       border-radius:16px;
       padding:16px 8px;
       display:flex;flex-direction:column;align-items:center;gap:8px;
@@ -143,8 +146,8 @@ function renderHome() {
       card.style.transform = 'translateY(-4px)';
     });
     card.addEventListener('mouseleave', () => {
-      card.style.background = 'rgba(255,255,255,0.06)';
-      card.style.borderColor = 'rgba(255,255,255,0.08)';
+      card.style.background = '';
+      card.style.borderColor = '';
       card.style.transform = 'translateY(0)';
     });
     card.addEventListener('click', () => startQuizWithSubject(s.subject, s.name, card));
@@ -157,10 +160,10 @@ function renderHome() {
   // ── SPIN BANNER ──────────────────────────
   const promo = document.createElement('div');
   promo.style.cssText = `
-    background:rgba(30,16,64,0.65);
+    background:var(--bg-glass);
     backdrop-filter:blur(16px);
     -webkit-backdrop-filter:blur(16px);
-    border:1px solid rgba(139,92,246,0.35);
+    border:1px solid var(--border);
     border-radius:20px;
     height:140px;
     padding:24px;
@@ -170,7 +173,7 @@ function renderHome() {
   `;
   promo.innerHTML = `
     <div style="z-index:2">
-      <div style="font-size:18px;font-weight:700;color:#fff;line-height:1.2">SPIN AND GET</div>
+      <div style="font-size:18px;font-weight:700;color:var(--text-h);line-height:1.2">SPIN AND GET</div>
       <div style="font-size:18px;font-weight:700;color:${orange};margin-bottom:12px;line-height:1.2">MORE REWARDS</div>
       <button id="spin-btn" style="background:${orange};color:#fff;font-weight:700;border:none;border-radius:50px;padding:10px 24px;font-size:14px;cursor:pointer;transition:background 0.2s">Spin Now</button>
     </div>

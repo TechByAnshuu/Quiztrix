@@ -3,13 +3,20 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<script>
+  (function() {
+    const theme = localStorage.getItem('qx_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
 <title>Quiztrix — The Ultimate Quiz Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--orange:#FF6B35;--teal:#14B8A6;--bg:#0D1117;--card:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.08);--text:#fff;--muted:rgba(255,255,255,0.6);--font:'Plus Jakarta Sans',sans-serif}
+:root{--orange:#FF6B35;--teal:#14B8A6;--bg:#0D1117;--card:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.08);--text:#fff;--muted:rgba(255,255,255,0.6);--font:'Plus Jakarta Sans',sans-serif;--bg-mobile:#161B27}
+:root[data-theme="light"]{--bg:#F5F7FB;--card:rgba(255,255,255,0.9);--border:rgba(0,0,0,0.08);--text:#0F172A;--muted:#64748B;--bg-mobile:#FFFFFF}
 html{scroll-behavior:smooth}
 body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden}
 body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 20%,rgba(20,184,166,.15) 0,transparent 60%),radial-gradient(ellipse 60% 50% at 85% 80%,rgba(255,107,53,.12) 0,transparent 60%);pointer-events:none;z-index:0}
@@ -101,8 +108,87 @@ footer{position:relative;z-index:1;background:rgba(0,0,0,.4);border-top:1px soli
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
-  .nav-links{display:none}.hamburger{display:flex}
+  .nav-links{
+    display:none;
+    flex-direction:column;
+    position:fixed;
+    top:70px;
+    right:20px;
+    background:var(--bg-mobile);
+    padding:16px;
+    border-radius:16px;
+    border:1px solid var(--border);
+    z-index:200;
+    gap:10px;
+  }
+  .nav-links.open{
+    display:flex;
+  }
+  .hamburger{display:flex}
   .footer-grid{grid-template-columns:1fr}
+}
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle-btn {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.theme-toggle-btn:hover {
+  color: var(--text);
+  background: rgba(255,255,255,.07);
+}
+:root[data-theme="light"] .theme-toggle-btn:hover {
+  background: rgba(0,0,0,.05);
+}
+
+.section-alt {
+  background: rgba(255,255,255,.02);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* LIGHT THEME OVERRIDES */
+:root[data-theme="light"] body::before{
+  background:radial-gradient(ellipse 70% 50% at 15% 20%,rgba(20,184,166,.08) 0,transparent 60%),radial-gradient(ellipse 60% 50% at 85% 80%,rgba(255,107,53,.06) 0,transparent 60%);
+}
+:root[data-theme="light"] nav{
+  background:rgba(245,247,251,.85);
+}
+:root[data-theme="light"] .nav-links a:hover {
+  background: rgba(0, 0, 0, .05);
+}
+:root[data-theme="light"] .btn-secondary {
+  background: rgba(0, 0, 0, .05);
+  color: var(--text);
+}
+:root[data-theme="light"] .btn-secondary:hover {
+  background: rgba(0, 0, 0, .10);
+}
+:root[data-theme="light"] .feat-card:hover {
+  box-shadow: 0 16px 40px rgba(0,0,0,.08);
+}
+:root[data-theme="light"] .inp {
+  background: rgba(0, 0, 0, .04);
+  color: var(--text);
+}
+:root[data-theme="light"] .inp::placeholder {
+  color: rgba(0, 0, 0, .4);
+}
+:root[data-theme="light"] footer {
+  background: rgba(0, 0, 0, .03);
+}
+:root[data-theme="light"] .section-alt {
+  background: rgba(0,0,0,.02);
 }
 </style>
 </head>
@@ -120,9 +206,14 @@ footer{position:relative;z-index:1;background:rgba(0,0,0,.4);border-top:1px soli
     <a href="/auth" class="btn-nav">Sign In</a>
     <a href="/auth?tab=signup" class="btn-secondary" style="padding:10px 20px;font-size:14px;border-radius:999px">Sign Up</a>
   </div>
-  <button class="hamburger" onclick="document.getElementById('nav-links').style.display='flex';document.getElementById('nav-links').style.flexDirection='column';document.getElementById('nav-links').style.position='fixed';document.getElementById('nav-links').style.top='70px';document.getElementById('nav-links').style.right='20px';document.getElementById('nav-links').style.background='#161B27';document.getElementById('nav-links').style.padding='16px';document.getElementById('nav-links').style.borderRadius='16px';document.getElementById('nav-links').style.border='1px solid rgba(255,255,255,.1)'">
-    <i class="ti ti-menu-2"></i>
-  </button>
+  <div style="display:flex;align-items:center;gap:8px">
+    <button class="theme-toggle-btn" id="theme-btn" title="Toggle theme">
+      <i class="ti ti-moon"></i>
+    </button>
+    <button class="hamburger" id="hamburger-btn">
+      <i class="ti ti-menu-2"></i>
+    </button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -161,7 +252,7 @@ footer{position:relative;z-index:1;background:rgba(0,0,0,.4);border-top:1px soli
 </section>
 
 <!-- ABOUT -->
-<section class="section" id="about" style="background:rgba(255,255,255,.02);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<section class="section section-alt" id="about">
   <div class="about-wrap">
     <div>
       <div class="section-tag">About Us</div>
@@ -259,5 +350,43 @@ footer{position:relative;z-index:1;background:rgba(0,0,0,.4);border-top:1px soli
   </div>
 </footer>
 
+<script>
+// ── THEME TOGGLE ───────────────────────────────────────
+const btn = document.getElementById('theme-btn');
+let dark = document.documentElement.getAttribute('data-theme') === 'dark';
+applyThemeLanding(dark);
+
+btn.addEventListener('click', () => {
+  dark = !dark;
+  applyThemeLanding(dark);
+  localStorage.setItem('qx_theme', dark ? 'dark' : 'light');
+});
+
+function applyThemeLanding(isDark) {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  btn.innerHTML = isDark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
+}
+
+// ── HAMBURGER DRAWER ──────────────────────────────────
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const navLinks = document.getElementById('nav-links');
+
+hamburgerBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  navLinks.classList.toggle('open');
+});
+
+document.addEventListener('click', (e) => {
+  if (!navLinks.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+    navLinks.classList.remove('open');
+  }
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+  });
+});
+</script>
 </body>
 </html>

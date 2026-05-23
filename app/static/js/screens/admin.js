@@ -2,12 +2,12 @@ function renderAdmin() {
   const screen = document.getElementById('screen-admin');
   screen.innerHTML = '';
 
-  const cardBg = '#1A1A22';
-  const border = '#2A2A35';
+  const cardBg = 'var(--card-bg)';
+  const border = 'var(--card-border)';
   const orange = '#F96A2F';
-  const textPri = '#FFFFFF';
-  const textSec = '#9999AA';
-  const bgPage = '#0D1117';
+  const textPri = 'var(--text-primary)';
+  const textSec = 'var(--text-secondary)';
+  const bgPage = 'var(--input-bg)';
 
   screen.style.cssText = `min-height:100vh;padding-bottom:100px;font-family:var(--font-heading)`;
   screen.innerHTML = '';
@@ -18,21 +18,33 @@ function renderAdmin() {
   const hdr = el('div', '', '', { style: `display:flex;flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:32px;gap:16px;flex-wrap:wrap` });
   hdr.innerHTML = `
     <div style="display:flex;align-items:center;gap:12px">
-      <button id="admin-back" style="background:${cardBg};border:1px solid ${border};color:${textPri};width:40px;height:40px;border-radius:50px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s" onmouseover="this.style.background='#22222E'" onmouseout="this.style.background='${cardBg}'"><i class="ti ti-arrow-left" style="font-size:18px"></i></button>
+      <button id="admin-back" style="background:${cardBg};border:1px solid ${border};color:${textPri};width:40px;height:40px;border-radius:50px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 0.2s" onmouseover="this.style.background='var(--item-hover)'" onmouseout="this.style.background='${cardBg}'"><i class="ti ti-arrow-left" style="font-size:18px"></i></button>
       <h1 style="font-size:22px;font-weight:800;color:${textPri};margin:0">Create Quiz</h1>
     </div>
     <div class="admin-header-stats" style="display:flex;align-items:center;gap:12px">
-      <div class="hide-on-mobile" style="display:flex;align-items:center;gap:8px;background:rgba(26,26,34,0.5);border:1px solid ${border};border-radius:50px;padding:6px 12px;font-size:12px;font-weight:600;color:${textPri}">
+      <div class="hide-on-mobile" style="display:flex;align-items:center;gap:8px;background:var(--bg-glass);border:1px solid ${border};border-radius:50px;padding:6px 12px;font-size:12px;font-weight:600;color:${textPri}">
         <div style="width:8px;height:8px;border-radius:50px;background:#7C3AED"></div> ${AppData.users.length} Players
       </div>
-      <div class="hide-on-mobile" style="display:flex;align-items:center;gap:8px;background:rgba(26,26,34,0.5);border:1px solid ${border};border-radius:50px;padding:6px 12px;font-size:12px;font-weight:600;color:${textPri}">
+      <div class="hide-on-mobile" style="display:flex;align-items:center;gap:8px;background:var(--bg-glass);border:1px solid ${border};border-radius:50px;padding:6px 12px;font-size:12px;font-weight:600;color:${textPri}">
         <div style="width:8px;height:8px;border-radius:50px;background:#0D9488"></div> 78% Avg Score
       </div>
+      <button id="play-quiz-btn" style="background:#0D9488;color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:10px 20px;border:none;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:6px" onmouseover="this.style.background='#0F766E'" onmouseout="this.style.background='#0D9488'"><i class="ti ti-player-play"></i> Play Quiz</button>
       <button id="publish-btn" style="background:${orange};color:#fff;font-weight:700;font-size:14px;border-radius:12px;padding:10px 24px;border:none;cursor:pointer;transition:background 0.2s" onmouseover="this.style.background='#EA580C'" onmouseout="this.style.background='${orange}'">Publish Quiz</button>
     </div>
   `;
   wrap.appendChild(hdr);
   hdr.querySelector('#admin-back').addEventListener('click', () => Router.go('home'));
+
+  // Play Quiz — validate then start quiz immediately
+  hdr.querySelector('#play-quiz-btn').addEventListener('click', () => {
+    if (!AppData.questions || AppData.questions.length === 0) {
+      typeof showToast === 'function'
+        ? showToast('⚠️ Add at least one question before playing!', '#EF4444')
+        : alert('Add at least one question before playing!');
+      return;
+    }
+    startQuiz();
+  });
 
   // Publish Quiz — validate then show success
   hdr.querySelector('#publish-btn').addEventListener('click', () => {

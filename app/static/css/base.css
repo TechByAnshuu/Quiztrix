@@ -60,6 +60,11 @@ body::before {
   .bottom-nav { display: none !important; }
 }
 
+[data-theme="light"] .sidebar-nav {
+  background: rgba(255,255,255,0.85);
+  border-right-color: rgba(0,0,0,0.09);
+}
+
 /* ── SCREEN CONTAINER ────────────────── */
 .screen-container {
   flex: 1;

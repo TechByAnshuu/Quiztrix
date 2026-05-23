@@ -44,3 +44,26 @@ function countScore(el, target, duration) {
   }
   requestAnimationFrame(step);
 }
+
+/* ── TOAST NOTIFICATION ──────────── */
+function showToast(msg, color) {
+  color = color || '#F96A2F';
+  const existing = document.querySelector('.qx-toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'qx-toast';
+  t.style.cssText = `
+    position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:${color};color:#fff;padding:12px 24px;
+    border-radius:50px;font-size:13px;font-weight:700;z-index:99999;
+    opacity:0;transition:all 0.3s;white-space:nowrap;
+    font-family:var(--font-heading);box-shadow:0 8px 24px rgba(0,0,0,0.3);
+  `;
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)'; });
+  setTimeout(() => {
+    t.style.opacity = '0';
+    setTimeout(() => t.remove(), 300);
+  }, 3000);
+}

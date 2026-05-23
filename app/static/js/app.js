@@ -33,12 +33,16 @@
   // ── Build navigation ─────────────────────────────────────
   renderNav();
 
-  // ── Theme toggle ─────────────────────────────────────────
+  // ── Theme toggle ─────────────────────────────────────
   const toggleBtn = document.getElementById('theme-toggle');
-  let dark = true;
+  let dark = document.documentElement.getAttribute('data-theme') === 'dark';
   applyTheme(dark);
   if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => { dark = !dark; applyTheme(dark); });
+    toggleBtn.addEventListener('click', () => {
+      dark = !dark;
+      applyTheme(dark);
+      localStorage.setItem('qx_theme', dark ? 'dark' : 'light');
+    });
   }
   function applyTheme(isDark) {
     document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
