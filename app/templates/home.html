@@ -10,11 +10,18 @@
   </script>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Quiztrix — Home</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
-<link rel="stylesheet" href="/static/css/home.css"/>
-<link rel="stylesheet" href="/static/css/stickers.css"/>
+  <!-- Fonts: Clash Display (display headings) -->
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@700&display=swap" />
+
+  <!-- Fonts: Inter (UI text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <link rel="stylesheet" href="/static/css/home.css"/>
+  <link rel="stylesheet" href="/static/css/stickers.css"/>
 </head>
 <body>
 
@@ -238,10 +245,55 @@ function applyThemeLanding(isDark) {
   btn.innerHTML = isDark ? '<i class="ti ti-sun"></i>' : '<i class="ti ti-moon"></i>';
 }
 
+// ── MULTIPLAYER ROOM JOIN / CREATE FROM HOME ───────────
+const joinBar = document.querySelector('.join-bar');
+if (joinBar) {
+  const joinInput = joinBar.querySelector('input');
+  const joinBtn = joinBar.querySelector('button');
+  
+  const handleJoin = () => {
+    const code = joinInput.value.trim().toUpperCase();
+    if (!code) {
+      alert('Please enter a room code first!');
+      return;
+    }
+    sessionStorage.setItem('qx_launch_multiplayer', JSON.stringify({ action: 'join', code }));
+    window.location.href = '/app';
+  };
+  
+  joinBtn.addEventListener('click', handleJoin);
+  joinInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') handleJoin();
+  });
+  joinInput.addEventListener('input', () => {
+    joinInput.value = joinInput.value.toUpperCase().replace(/[^A-Z0-9-]/g,'');
+  });
+}
+
+// Handle all Create Room / Join Room links
+document.querySelectorAll('a[href="#multiplayer"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const text = link.textContent.toLowerCase();
+    if (text.includes('create')) {
+      sessionStorage.setItem('qx_launch_multiplayer', JSON.stringify({ action: 'create' }));
+      window.location.href = '/app';
+    } else {
+      const joinInput = document.querySelector('.join-bar input');
+      if (joinInput) {
+        joinInput.focus();
+        joinInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  });
+});
+
 // ── ALL PLAY / START BUTTONS → /app ────────────────────
 document.querySelectorAll('.play-btn').forEach(b => b.addEventListener('click', () => window.location.href = '/app'));
 document.querySelectorAll('.btn.btn-o, .btn.btn-g').forEach(b => {
   if (!b.closest('nav') && !b.closest('footer')) {
+    // If it's a create room button, skip redirecting twice
+    if (b.textContent.toLowerCase().includes('create')) return;
     b.addEventListener('click', () => window.location.href = '/app');
   }
 });
@@ -270,6 +322,7 @@ document.querySelectorAll('.cat-card').forEach(card => {
     window.location.href = '/app';
   });
 });
+
 </script>
 </body>
 </html>

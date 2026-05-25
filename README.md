@@ -7,21 +7,6 @@
 
 ---
 
-## 📋 Table of Contents
-- [Overview](#overview)
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [API Reference](#api-reference)
-- [Database Schema](#database-schema)
-- [Infrastructure](#infrastructure)
-- [Getting Started](#getting-started)
-- [Deployment](#deployment)
-- [Screenshots](#screenshots)
-- [License](#license)
-
----
-
 ## Overview
 
 Quiztrix is a gamified quiz web application that lets users register, pick a category, attempt timed MCQ quizzes, earn coins, and compete on a leaderboard. Questions are auto-fetched from the free **Open Trivia Database (OpenTDB)** API — no manual seeding needed.

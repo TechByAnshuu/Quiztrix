@@ -73,7 +73,7 @@ function renderSidebarNav() {
   sidebar.innerHTML = `
     <div style="padding: 24px 20px; border-bottom: 1px solid ${border}">
       <div style="display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800;color:var(--text-primary)">
-        <i class="ti ti-shield-check" style="color:${orange};font-size:24px"></i> Quiztrix
+        <i class="ti ti-hexagon-letter-q" style="color:${orange};font-size:24px"></i> Quiztrix
       </div>
     </div>
     <div style="flex:1; padding:12px; display:flex; flex-direction:column; gap:4px">

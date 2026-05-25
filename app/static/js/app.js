@@ -10,7 +10,7 @@
   // If the referrer is NOT /home, redirect there first.
   const ref = document.referrer;
   const cameFromHome = ref.includes('/home');
-  const hasLaunchData = sessionStorage.getItem('qx_launch_subject') !== null;
+  const hasLaunchData = sessionStorage.getItem('qx_launch_subject') !== null || sessionStorage.getItem('qx_launch_multiplayer') !== null;
   const directAccess  = !cameFromHome && !hasLaunchData;
 
   if (directAccess) {
@@ -54,8 +54,9 @@
     if (e.key === 'Escape') Router.go('home');
   });
 
-  // ── Check if coming from home.html with a subject ────────
+  // ── Check if coming from home.html with a subject or multiplayer ────────
   const launchRaw = sessionStorage.getItem('qx_launch_subject');
+  const launchMpRaw = sessionStorage.getItem('qx_launch_multiplayer');
   if (launchRaw) {
     sessionStorage.removeItem('qx_launch_subject');
     try {
@@ -72,6 +73,8 @@
     } catch(e) {
       Router.go('home');
     }
+  } else if (launchMpRaw) {
+    Router.go('multiplayer');
   } else {
     Router.go('home');
   }

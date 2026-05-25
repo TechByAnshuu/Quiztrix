@@ -51,6 +51,25 @@ const Multiplayer = (() => {
     if (!screen) return;
     screen.innerHTML = '';
     screen.style.cssText = `min-height:100vh;padding-bottom:100px;font-family:var(--font-heading);background:${pageBg()}`;
+
+    // Check for launch action passed from home/dashboard
+    const launchMpRaw = sessionStorage.getItem('qx_launch_multiplayer');
+    if (launchMpRaw) {
+      sessionStorage.removeItem('qx_launch_multiplayer');
+      try {
+        const { action, code } = JSON.parse(launchMpRaw);
+        if (action === 'create') {
+          roomCode = generateCode();
+          renderLobby(screen, true);
+          return;
+        } else if (action === 'join' && code) {
+          roomCode = code.toUpperCase();
+          renderLobby(screen, false);
+          return;
+        }
+      } catch(e) {}
+    }
+
     renderLanding(screen);
   }
 
